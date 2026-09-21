@@ -17,6 +17,7 @@
 (require 'init-editor)       ; editor defaults, UI, theme, editing commands
 (require 'init-completion)   ; ivy/counsel, projectile, eshell, tab-bar workspaces
 (require 'init-markdown)     ; markdown document reading view
+(require 'init-org)
 (require 'init-prog)         ; tree-sitter, eglot, corfu, apheleia, magit
 (require 'init-latex)        ; LaTeX: AUCTeX, texlab via eglot, pdf-tools
 (require 'init-typescript)   ; TS/TSX: LSP, ESLint, Prettier, Jest, folding
