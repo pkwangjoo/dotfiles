@@ -19,6 +19,8 @@
   (org-ellipsis "…")
   :bind ("C-c a" . org-agenda)
   :config
+  (add-to-list 'org-src-lang-modes '("typescript" . typescript-ts))
+  (add-to-list 'org-src-lang-modes '("tsx" . tsx-ts))
   (set-face-attribute 'org-level-1 nil :height 1.3 :weight 'bold)
   (set-face-attribute 'org-level-2 nil :height 1.2 :weight 'bold)
   (set-face-attribute 'org-level-3 nil :height 1.1 :weight 'bold)
