@@ -7,8 +7,10 @@
     (display-line-numbers-mode -1)
     (auto-fill-mode 1)
     (setq-local fill-column 80)
-    (setq-local line-spacing 0.2)
+    (setq-local line-spacing 0.3)
+    (text-scale-set 1)
     (setq-local visual-fill-column-width 94)
+    (setq-local visual-fill-column-adjust-for-text-scale nil)
     (setq-local visual-fill-column-fringes-outside-margins nil)
     (visual-fill-column-mode 1))
   :custom
