@@ -13,10 +13,17 @@
   (org-todo-keywords (quote ((sequence "TODO" "PENDING" "|" "DONE"))))
   (org-agenda-files (list org-directory))
   (org-hide-emphasis-markers t)
+  (org-ellipsis "…")
   :bind ("C-c a" . org-agenda)
   :hook (org-mode . my/org-reading-setup))
 
 (use-package mixed-pitch
   :hook (org-mode . mixed-pitch-mode))
+
+(use-package org-modern
+  :custom
+  (org-modern-todo-faces (quote (("PENDING" :inherit org-modern-todo :foreground "#E5C07B"))))
+  :hook ((org-mode . org-modern-mode)
+         (org-agenda-finalize . org-modern-agenda)))
 
 (provide 'init-org)
