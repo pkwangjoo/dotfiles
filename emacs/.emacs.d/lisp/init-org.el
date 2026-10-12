@@ -23,9 +23,11 @@
   :config
   (add-to-list 'org-src-lang-modes '("typescript" . typescript-ts))
   (add-to-list 'org-src-lang-modes '("tsx" . tsx-ts))
-  (set-face-attribute 'org-level-1 nil :height 1.3 :weight 'bold)
-  (set-face-attribute 'org-level-2 nil :height 1.2 :weight 'bold)
-  (set-face-attribute 'org-level-3 nil :height 1.1 :weight 'bold)
+  (dolist (level '((org-level-1 . 1.3) (org-level-2 . 1.2) (org-level-3 . 1.1)))
+    (set-face-attribute (car level) nil
+                        :family (face-attribute 'variable-pitch :family)
+                        :height (cdr level)
+                        :weight 'bold))
   :hook (org-mode . my/org-reading-setup))
 
 (use-package mixed-pitch
