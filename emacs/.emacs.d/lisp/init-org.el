@@ -18,6 +18,10 @@
   (org-hide-emphasis-markers t)
   (org-ellipsis "…")
   :bind ("C-c a" . org-agenda)
+  :config
+  (set-face-attribute 'org-level-1 nil :height 1.3 :weight 'bold)
+  (set-face-attribute 'org-level-2 nil :height 1.2 :weight 'bold)
+  (set-face-attribute 'org-level-3 nil :height 1.1 :weight 'bold)
   :hook (org-mode . my/org-reading-setup))
 
 (use-package mixed-pitch
