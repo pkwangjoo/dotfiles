@@ -35,6 +35,7 @@
 
 (use-package org-modern
   :custom
+  (org-modern-star (quote replace))
   (org-modern-todo-faces (quote (("PENDING" :inherit org-modern-todo :foreground "#E5C07B"))))
   :hook ((org-mode . org-modern-mode)
          (org-agenda-finalize . org-modern-agenda)))
