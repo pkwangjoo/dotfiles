@@ -22,7 +22,7 @@
 (require 'init-typescript)   ; TS/TSX: LSP, ESLint, Prettier, Jest, folding
 (require 'init-lisp)         ; Clojure (CIDER) + Scheme/Racket (Geiser) + paredit
 (require 'init-ocaml)        ; OCaml: tuareg, dune, ocamlformat
-(require 'init-haskell)      ; Haskell: haskell-mode, HLS via eglot, fourmolu
+(require 'init-cpp)          ; C++17: clangd, clang++ + sanitizers, C-c C-r run
 (require 'init-commands)     ; reload-init, claude paths, discard-unsaved, pinned files
 
 ;;; init.el ends here
