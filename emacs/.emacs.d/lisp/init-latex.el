@@ -2,17 +2,20 @@
 
 ;; Depends on the shared packages in init-prog (eglot, apheleia).
 ;; Build tooling (pdflatex, latexmk, latexindent) comes from MacTeX,
-;; already on PATH; texlab (LSP server) is installed via `brew install
-;; texlab'.  apheleia already defaults LaTeX-mode to latexindent, so no
-;; formatter wiring is needed here.
+;; already on PATH; texlab (LSP server) comes from Homebrew -- both are
+;; in ~/dotfiles/Brewfile.  apheleia already defaults LaTeX-mode to
+;; latexindent, so no formatter wiring is needed here.
 
 ;; PDF viewer with SyncTeX support, used in place of Preview.app so
 ;; forward/inverse search jumps between the .tex source and the PDF
 ;; inside Emacs.  `pdf-tools-install' compiles the epdfinfo server on
-;; first run (needs poppler, already on this machine).
+;; first run.  Its build deps (poppler, pkg-config, autoconf, automake)
+;; come from the Brewfile, installed as `admin'; skip-dependencies stops
+;; pdf-tools from running `brew install' itself, which can't work from
+;; this account.
 (use-package pdf-tools
   :config
-  (pdf-tools-install :no-query))
+  (pdf-tools-install :no-query :skip-dependencies))
 
 (use-package tex
   :ensure auctex
