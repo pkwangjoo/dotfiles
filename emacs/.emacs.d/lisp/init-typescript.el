@@ -28,16 +28,14 @@
 ;; --- ESLint via Flymake (project-local eslint) -------------
 (use-package flymake-eslint
   :preface
-  (defun my/use-local-eslint ()
-    "Point flymake-eslint at the project's node_modules/.bin/eslint when present."
+  (defun my/local-eslint-executable ()
     (when-let* ((root   (locate-dominating-file default-directory "node_modules"))
                 (eslint (expand-file-name "node_modules/.bin/eslint" root)))
-      (when (file-executable-p eslint)
-        (setq-local flymake-eslint-executable-name eslint))))
+      (and (file-executable-p eslint) eslint)))
   (defun my/enable-eslint-with-eglot ()
-    "Run ESLint as a second Flymake backend beside Eglot."
-    (when (derived-mode-p 'typescript-ts-mode 'tsx-ts-mode)
-      (my/use-local-eslint)
+    (when-let* (((derived-mode-p 'typescript-ts-mode 'tsx-ts-mode))
+                (eslint (or (my/local-eslint-executable) (executable-find "eslint"))))
+      (setq-local flymake-eslint-executable-name eslint)
       (flymake-eslint-enable)))
   :hook (eglot-managed-mode . my/enable-eslint-with-eglot))
 
